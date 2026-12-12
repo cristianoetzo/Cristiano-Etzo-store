@@ -5,7 +5,7 @@ Catalogo personale di applicazioni per ZimaOS App Store V2.
 ## Applicazioni
 
 - **ExemplaLabEdu** — gestionale per agenzie formative.
-- **ExemplaLabEdu AI** — gestionale per agenzie formative con database SQLite e configurazione iniziale guidata.
+- **ExemplaLabEdu AI** — gestionale per agenzie formative con database PostgreSQL 17 dedicato e configurazione iniziale guidata.
 - **Riepiloghi SIMI** — riepiloghi di ore, trasferte e costi del personale.
 - **Simi Is Back OMV** — edizione per OpenMediaVault.
 
