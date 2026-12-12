@@ -2,7 +2,7 @@ name: exemplalabedu-ai
 
 services:
   db-init:
-    image: alpine:3.21
+    image: postgres:17-alpine
     container_name: exemplalabedu-ai-db-init
     restart: "no"
     command:
@@ -17,6 +17,9 @@ services:
         password="$$(cat /appdata/.postgres_password)"
         printf 'postgresql+psycopg://exemplalabedu_app:%s@postgresql:5432/exemplalabedu' "$$password" > /run/secrets/database_url
         chmod 600 /run/secrets/database_url
+        until pg_isready -h postgresql -p 5432; do sleep 2; done
+    networks:
+      - postgresql_default
     volumes:
       - exemplalabedu_ai_data:/appdata:ro
       - exemplalabedu_ai_db_secret:/run/secrets
