@@ -9,36 +9,17 @@ services:
       - /bin/sh
       - -ec
       - |
-        if [ ! -s /run/secrets/password ]; then
-          umask 077
-          od -An -N32 -tx1 /dev/urandom | tr -d ' \n' > /run/secrets/password
+        if [ ! -s /appdata/.postgres_password ]; then
+          echo "Password PostgreSQL non trovata in /app/data/.postgres_password"
+          echo "Conservare il volume dati esistente oppure configurare le credenziali PostgreSQL."
+          exit 1
         fi
-        password="$$(cat /run/secrets/password)"
-        printf 'postgresql+psycopg://exemplalabedu_app:%s@db:5432/exemplalabedu' "$$password" > /run/secrets/database_url
-        chmod 600 /run/secrets/password /run/secrets/database_url
+        password="$$(cat /appdata/.postgres_password)"
+        printf 'postgresql+psycopg://exemplalabedu_app:%s@postgresql:5432/exemplalabedu' "$$password" > /run/secrets/database_url
+        chmod 600 /run/secrets/database_url
     volumes:
+      - exemplalabedu_ai_data:/appdata:ro
       - exemplalabedu_ai_db_secret:/run/secrets
-
-  db:
-    image: postgres:17-alpine
-    container_name: exemplalabedu-ai-db
-    restart: unless-stopped
-    environment:
-      POSTGRES_DB: exemplalabedu
-      POSTGRES_USER: exemplalabedu_app
-      POSTGRES_PASSWORD_FILE: /run/secrets/password
-    volumes:
-      - exemplalabedu_ai_postgres:/var/lib/postgresql/data
-      - exemplalabedu_ai_db_secret:/run/secrets:ro
-    depends_on:
-      db-init:
-        condition: service_completed_successfully
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U exemplalabedu_app -d exemplalabedu"]
-      interval: 10s
-      timeout: 5s
-      retries: 12
-      start_period: 20s
 
   web:
     image: ghcr.io/cristianoetzo/exemplalabedu-ai:1.3.0
@@ -66,8 +47,11 @@ services:
       AI_MODEL: "${AI_MODEL:-}"
       AI_API_KEY: "${AI_API_KEY:-}"
     depends_on:
-      db:
-        condition: service_healthy
+      db-init:
+        condition: service_completed_successfully
+    networks:
+      - default
+      - postgresql_default
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=5)"]
       interval: 30s
@@ -100,24 +84,28 @@ x-casaos:
     en_US: Training agency management system
   description:
     it_IT: >-
-      Gestionale per agenzie formative con database PostgreSQL 17 dedicato,
+      Gestionale per agenzie formative con database PostgreSQL dedicato,
       gestione di corsi, allievi, docenti, lezioni, presenze, documenti,
-      esami e rendicontazione. La password del database viene generata
-      automaticamente e conservata in un volume protetto. Include la
+      esami e rendicontazione. Si collega al servizio PostgreSQL già presente
+      su ZimaOS e conserva la password in un volume protetto. Include la
       configurazione guidata del primo account amministratore.
     en_US: >-
-      Training agency management system with a dedicated PostgreSQL 17
-      database, course, student, teacher, lesson, attendance, document,
-      exam and reporting management. The database password is generated
-      automatically and stored in a protected volume. Includes guided
+      Training agency management system with a dedicated PostgreSQL database,
+      course, student, teacher, lesson, attendance, document, exam and
+      reporting management. Connects to the existing PostgreSQL service on
+      ZimaOS and stores the password in a protected volume. Includes guided
       first administrator setup.
   author: Exempla Lab
   developer: ExemplaLabEdu AI
   release_notes:
-    it_IT: "Versione 1.3.0: PostgreSQL 17 obbligatorio e database dedicato creato automaticamente; password casuale conservata in un volume protetto; rimosso SQLite dal runtime, dai backup e dalle funzioni di importazione/esportazione. Nuova installazione con database vuoto e creazione guidata del primo amministratore. Mantiene i file applicativi nel volume dati persistente."
-    en_US: "Version 1.3.0: PostgreSQL 17 required with an automatically provisioned dedicated database; random password stored in a protected volume; SQLite removed from runtime, backups and import/export. Clean installation with an empty database and guided first administrator setup. Keeps application files in the persistent data volume."
+    it_IT: "Versione 1.3.0: PostgreSQL obbligatorio; rimosso SQLite dal runtime, dai backup e dalle funzioni di importazione/esportazione. Collegamento al database dedicato exemplalabedu sul servizio PostgreSQL esistente di ZimaOS. Database vuoto e creazione guidata del primo amministratore. Mantiene il volume dati applicativo."
+    en_US: "Version 1.3.0: PostgreSQL required; SQLite removed from runtime, backups and import/export. Connects to the dedicated exemplalabedu database on the existing ZimaOS PostgreSQL service. Empty database and guided first administrator setup. Preserves the application data volume."
 
 volumes:
   exemplalabedu_ai_data:
-  exemplalabedu_ai_postgres:
   exemplalabedu_ai_db_secret:
+
+networks:
+  postgresql_default:
+    external: true
+    name: postgresql_default
