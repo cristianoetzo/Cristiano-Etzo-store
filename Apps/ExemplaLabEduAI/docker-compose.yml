@@ -2,7 +2,7 @@ name: exemplalabedu-ai
 
 services:
   web:
-    image: ghcr.io/cristianoetzo/exemplalabedu-ai:1.4.0
+    image: ghcr.io/cristianoetzo/exemplalabedu-ai:1.5.0
     container_name: exemplalabedu-ai
     restart: unless-stopped
     ports:
@@ -15,8 +15,9 @@ services:
       INSTALL_DATABASE_HOST: "postgresql"
       INSTALL_DATABASE_PORT: "5432"
       INSTALL_DATABASE_NAME: "exemplalabedu"
-      INSTALL_DATABASE_USER: "exemplalabedu_app"
-      INSTALL_DATABASE_PASSWORD_FILE: "/app/data/.postgres_password"
+      INSTALL_DATABASE_MAINTENANCE_DB: "postgres"
+      INSTALL_DATABASE_ADMIN_USER: "postgres"
+      INSTALL_DATABASE_APP_USER: "exemplalabedu_app"
       COOKIE_SECURE: "${COOKIE_SECURE:-0}"
       PYTHONUNBUFFERED: "1"
       APP_BASE_URL: "${APP_BASE_URL:-}"
@@ -54,7 +55,7 @@ x-casaos:
     - amd64
     - arm64
   category: Productivity
-  version: "1.4.0"
+  version: "1.5.0"
   update_at: "2026-12-12"
   website: "https://github.com/cristianoetzo/ExemplaLabEdu_ai"
   repo: "https://github.com/cristianoetzo/ExemplaLabEdu_ai"
@@ -79,8 +80,8 @@ x-casaos:
   author: Exempla Lab
   developer: ExemplaLabEdu AI
   release_notes:
-    it_IT: "Versione 1.4.0: procedura guidata al primo avvio per inserire host, porta, database, utente e password PostgreSQL; verifica connessione e permessi; salva credenziali in file protetto; poi crea il primo amministratore. Mantiene il volume dati applicativo e usa il PostgreSQL già presente su ZimaOS."
-    en_US: "Version 1.4.0: first-run wizard to enter PostgreSQL host, port, database, username and password; validates connectivity and privileges; stores credentials in a protected file; then creates the first administrator. Preserves application data and uses the existing ZimaOS PostgreSQL service."
+    it_IT: "Versione 1.4.0: procedura guidata al primo avvio per collegarsi a PostgreSQL come amministratore e creare database e ruolo applicativo dedicati; salva solo le credenziali applicative in un file protetto e poi crea il primo amministratore."
+    en_US: "Version 1.4.0: first-run wizard connects to PostgreSQL as an administrator and creates a dedicated database and application role; stores only application credentials in a protected file, then creates the first administrator."
 
 volumes:
   exemplalabedu_ai_data:
