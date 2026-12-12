@@ -1,39 +1,22 @@
 name: exemplalabedu-ai
 
 services:
-  db-init:
-    image: postgres:17-alpine
-    container_name: exemplalabedu-ai-db-init
-    restart: "no"
-    entrypoint: ["/bin/sh", "-ec"]
-    command: |
-      if [ ! -s /appdata/.postgres_password ]; then
-        echo "Password PostgreSQL non trovata in /app/data/.postgres_password"
-        echo "Conservare il volume dati esistente oppure configurare le credenziali PostgreSQL."
-        exit 1
-      fi
-      password="$(cat /appdata/.postgres_password)"
-      printf 'postgresql+psycopg://exemplalabedu_app:%s@postgresql:5432/exemplalabedu' "$password" > /run/secrets/database_url
-      chmod 600 /run/secrets/database_url
-      until pg_isready -h postgresql -p 5432; do sleep 2; done
-    networks:
-      - postgresql_default
-    volumes:
-      - exemplalabedu_ai_data:/appdata:ro
-      - exemplalabedu_ai_db_secret:/run/secrets
-
   web:
-    image: ghcr.io/cristianoetzo/exemplalabedu-ai:1.3.0
+    image: ghcr.io/cristianoetzo/exemplalabedu-ai:1.4.0
     container_name: exemplalabedu-ai
     restart: unless-stopped
     ports:
       - "18083:8000"
     volumes:
       - exemplalabedu_ai_data:/app/data
-      - exemplalabedu_ai_db_secret:/run/secrets:ro
     environment:
       APP_NAME: "ExemplaLabEdu AI"
-      DATABASE_URL_FILE: "/run/secrets/database_url"
+      DATABASE_URL_FILE: "/app/data/database.env"
+      INSTALL_DATABASE_HOST: "postgresql"
+      INSTALL_DATABASE_PORT: "5432"
+      INSTALL_DATABASE_NAME: "exemplalabedu"
+      INSTALL_DATABASE_USER: "exemplalabedu_app"
+      INSTALL_DATABASE_PASSWORD_FILE: "/app/data/.postgres_password"
       COOKIE_SECURE: "${COOKIE_SECURE:-0}"
       PYTHONUNBUFFERED: "1"
       APP_BASE_URL: "${APP_BASE_URL:-}"
@@ -47,9 +30,6 @@ services:
       AI_BASE_URL: "${AI_BASE_URL:-}"
       AI_MODEL: "${AI_MODEL:-}"
       AI_API_KEY: "${AI_API_KEY:-}"
-    depends_on:
-      db-init:
-        condition: service_completed_successfully
     networks:
       - default
       - postgresql_default
@@ -74,7 +54,7 @@ x-casaos:
     - amd64
     - arm64
   category: Productivity
-  version: "1.3.0"
+  version: "1.4.0"
   update_at: "2026-12-12"
   website: "https://github.com/cristianoetzo/ExemplaLabEdu_ai"
   repo: "https://github.com/cristianoetzo/ExemplaLabEdu_ai"
@@ -99,12 +79,11 @@ x-casaos:
   author: Exempla Lab
   developer: ExemplaLabEdu AI
   release_notes:
-    it_IT: "Versione 1.3.0: PostgreSQL obbligatorio; rimosso SQLite dal runtime, dai backup e dalle funzioni di importazione/esportazione. Collegamento al database dedicato exemplalabedu sul servizio PostgreSQL esistente di ZimaOS. Database vuoto e creazione guidata del primo amministratore. Mantiene il volume dati applicativo."
-    en_US: "Version 1.3.0: PostgreSQL required; SQLite removed from runtime, backups and import/export. Connects to the dedicated exemplalabedu database on the existing ZimaOS PostgreSQL service. Empty database and guided first administrator setup. Preserves the application data volume."
+    it_IT: "Versione 1.4.0: procedura guidata al primo avvio per inserire host, porta, database, utente e password PostgreSQL; verifica connessione e permessi; salva credenziali in file protetto; poi crea il primo amministratore. Mantiene il volume dati applicativo e usa il PostgreSQL già presente su ZimaOS."
+    en_US: "Version 1.4.0: first-run wizard to enter PostgreSQL host, port, database, username and password; validates connectivity and privileges; stores credentials in a protected file; then creates the first administrator. Preserves application data and uses the existing ZimaOS PostgreSQL service."
 
 volumes:
   exemplalabedu_ai_data:
-  exemplalabedu_ai_db_secret:
 
 networks:
   postgresql_default:
