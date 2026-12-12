@@ -80,8 +80,8 @@ x-casaos:
   author: Exempla Lab
   developer: ExemplaLabEdu AI
   release_notes:
-    it_IT: "Versione 1.4.0: procedura guidata al primo avvio per collegarsi a PostgreSQL come amministratore e creare database e ruolo applicativo dedicati; salva solo le credenziali applicative in un file protetto e poi crea il primo amministratore."
-    en_US: "Version 1.4.0: first-run wizard connects to PostgreSQL as an administrator and creates a dedicated database and application role; stores only application credentials in a protected file, then creates the first administrator."
+    it_IT: "Versione 1.5.0: procedura guidata al primo avvio per collegarsi a PostgreSQL come amministratore e creare database e ruolo applicativo dedicati; salva solo le credenziali applicative in un file protetto e poi crea il primo amministratore."
+    en_US: "Version 1.5.0: first-run wizard connects to PostgreSQL as an administrator and creates a dedicated database and application role; stores only application credentials in a protected file, then creates the first administrator."
 
 volumes:
   exemplalabedu_ai_data:
