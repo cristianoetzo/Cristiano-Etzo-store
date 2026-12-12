@@ -5,19 +5,17 @@ services:
     image: postgres:17-alpine
     container_name: exemplalabedu-ai-db-init
     restart: "no"
-    command:
-      - /bin/sh
-      - -ec
-      - |
-        if [ ! -s /appdata/.postgres_password ]; then
-          echo "Password PostgreSQL non trovata in /app/data/.postgres_password"
-          echo "Conservare il volume dati esistente oppure configurare le credenziali PostgreSQL."
-          exit 1
-        fi
-        password="$$(cat /appdata/.postgres_password)"
-        printf 'postgresql+psycopg://exemplalabedu_app:%s@postgresql:5432/exemplalabedu' "$$password" > /run/secrets/database_url
-        chmod 600 /run/secrets/database_url
-        until pg_isready -h postgresql -p 5432; do sleep 2; done
+    entrypoint: ["/bin/sh", "-ec"]
+    command: |
+      if [ ! -s /appdata/.postgres_password ]; then
+        echo "Password PostgreSQL non trovata in /app/data/.postgres_password"
+        echo "Conservare il volume dati esistente oppure configurare le credenziali PostgreSQL."
+        exit 1
+      fi
+      password="$(cat /appdata/.postgres_password)"
+      printf 'postgresql+psycopg://exemplalabedu_app:%s@postgresql:5432/exemplalabedu' "$password" > /run/secrets/database_url
+      chmod 600 /run/secrets/database_url
+      until pg_isready -h postgresql -p 5432; do sleep 2; done
     networks:
       - postgresql_default
     volumes:
