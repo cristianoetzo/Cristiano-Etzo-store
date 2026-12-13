@@ -32,7 +32,7 @@ x-casaos:
   category: Productivity
   architectures:
     - amd64
-  version: "1.0.5"
+  version: "1.0.7"
   tagline:
     it_IT: Gestione ore, trasferte e costi del personale
     en_US: Work hours, travel expenses and personnel costs
@@ -48,5 +48,5 @@ x-casaos:
   author: Cristiano Etzo
   developer: Simi-is-Back
   release_notes:
-    it_IT: "Versione 1.0.5: confronto mensile, backup automatici, storico attività e configurazione SMTP."
-    en_US: "Version 1.0.5: monthly comparison, automatic backups, activity history and SMTP settings."
+    it_IT: "Versione 1.0.7: esclusione dei costi dei dipendenti non SIMI e nuova sezione dedicata."
+    en_US: "Version 1.0.7: exclude non-SIMI employee costs and add a dedicated section."
