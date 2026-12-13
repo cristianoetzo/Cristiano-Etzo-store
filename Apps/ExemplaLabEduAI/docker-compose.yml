@@ -2,7 +2,7 @@ name: exemplalabedu-ai
 
 services:
   web:
-    image: ghcr.io/cristianoetzo/exemplalabedu-ai:1.5.2
+    image: ghcr.io/cristianoetzo/exemplalabedu-ai:1.6.0
     container_name: exemplalabedu-ai
     restart: unless-stopped
     ports:
@@ -60,7 +60,7 @@ x-casaos:
     - amd64
     - arm64
   category: Productivity
-  version: "1.5.2"
+  version: "1.6.0"
   update_at: "2026-12-13"
   website: "https://github.com/cristianoetzo/ExemplaLabEdu_ai"
   repo: "https://github.com/cristianoetzo/ExemplaLabEdu_ai"
@@ -73,20 +73,22 @@ x-casaos:
     it_IT: >-
       Gestionale per agenzie formative con database PostgreSQL dedicato,
       gestione di corsi, allievi, docenti, lezioni, presenze, documenti,
-      esami e rendicontazione. Si collega al servizio PostgreSQL già presente
-      su ZimaOS e conserva la password in un volume protetto. Include la
-      configurazione guidata del primo account amministratore.
+      esami e rendicontazione, modelli documentali riutilizzabili, generazione
+      DOCX e avvisi sulle scadenze. Include backup giornalieri PostgreSQL,
+      verifica dei dump e ripristino protetto. Si collega al servizio PostgreSQL
+      già presente su ZimaOS e conserva la password in un volume protetto.
     en_US: >-
       Training agency management system with a dedicated PostgreSQL database,
       course, student, teacher, lesson, attendance, document, exam and
-      reporting management. Connects to the existing PostgreSQL service on
-      ZimaOS and stores the password in a protected volume. Includes guided
-      first administrator setup.
+      reporting, reusable document templates, DOCX generation and expiry
+      alerts. Includes daily PostgreSQL backups, verified dumps, protected
+      restore, and guided first administrator setup. Connects to the existing
+      PostgreSQL service on ZimaOS and stores the password in a protected volume.
   author: Exempla Lab
   developer: ExemplaLabEdu AI
   release_notes:
-    it_IT: "Versione 1.5.2: corretto il calendario, migliorate le validazioni anagrafiche, limitato l’accesso dei docenti alle sole lezioni assegnate, protetto l’archivio documentale, introdotte migrazioni PostgreSQL versionate e resa più robusta la configurazione AI/Ollama."
-    en_US: "Version 1.5.2: fixed the course calendar, improved personal data validation, scoped teacher access to assigned lessons, protected the document archive, added versioned PostgreSQL migrations, and hardened AI/Ollama configuration."
+    it_IT: "Versione 1.6.0: backup PostgreSQL automatici giornalieri con ripristino protetto; modelli documentali riutilizzabili e generazione DOCX; avvisi per documenti scaduti e in scadenza; gestione centralizzata degli errori e test automatici."
+    en_US: "Version 1.6.0: automatic daily PostgreSQL backups with protected restore; reusable document templates and DOCX generation; alerts for expired and expiring documents; centralized error handling and automated tests."
 
 volumes:
   exemplalabedu_ai_data:
