@@ -2,7 +2,7 @@ name: exemplalabedu-ai
 
 services:
   web:
-    image: ghcr.io/cristianoetzo/exemplalabedu-ai:1.5.0
+    image: ghcr.io/cristianoetzo/exemplalabedu-ai:1.5.1
     container_name: exemplalabedu-ai
     restart: unless-stopped
     ports:
@@ -31,6 +31,11 @@ services:
       AI_BASE_URL: "${AI_BASE_URL:-}"
       AI_MODEL: "${AI_MODEL:-}"
       AI_API_KEY: "${AI_API_KEY:-}"
+      AI_TIMEOUT_SECONDS: "${AI_TIMEOUT_SECONDS:-300}"
+      AI_NUM_CTX: "${AI_NUM_CTX:-2048}"
+      AI_NUM_PREDICT: "${AI_NUM_PREDICT:-768}"
+      AI_THINK: "${AI_THINK:-0}"
+      AI_KEEP_ALIVE: "${AI_KEEP_ALIVE:-5m}"
     networks:
       - default
       - postgresql_default
@@ -55,8 +60,8 @@ x-casaos:
     - amd64
     - arm64
   category: Productivity
-  version: "1.5.0"
-  update_at: "2026-12-12"
+  version: "1.5.1"
+  update_at: "2026-12-13"
   website: "https://github.com/cristianoetzo/ExemplaLabEdu_ai"
   repo: "https://github.com/cristianoetzo/ExemplaLabEdu_ai"
   docs: "https://github.com/cristianoetzo/ExemplaLabEdu_ai/blob/main/README.md"
@@ -80,8 +85,8 @@ x-casaos:
   author: Exempla Lab
   developer: ExemplaLabEdu AI
   release_notes:
-    it_IT: "Versione 1.5.0: procedura guidata al primo avvio per collegarsi a PostgreSQL come amministratore e creare database e ruolo applicativo dedicati; salva solo le credenziali applicative in un file protetto e poi crea il primo amministratore."
-    en_US: "Version 1.5.0: first-run wizard connects to PostgreSQL as an administrator and creates a dedicated database and application role; stores only application credentials in a protected file, then creates the first administrator."
+    it_IT: "Versione 1.5.1: migliorato l’assistente AI con supporto nativo Ollama, disattivazione Thinking predefinita per Qwen3, contesto e timeout configurabili."
+    en_US: "Version 1.5.1: improved AI assistant with native Ollama support, default Thinking disabled for Qwen3, and configurable context and timeout."
 
 volumes:
   exemplalabedu_ai_data:
