@@ -2,7 +2,7 @@ name: exemplalabedu-ai
 
 services:
   web:
-    image: ghcr.io/cristianoetzo/exemplalabedu-ai:1.5.1
+    image: ghcr.io/cristianoetzo/exemplalabedu-ai:1.5.2
     container_name: exemplalabedu-ai
     restart: unless-stopped
     ports:
@@ -60,7 +60,7 @@ x-casaos:
     - amd64
     - arm64
   category: Productivity
-  version: "1.5.1"
+  version: "1.5.2"
   update_at: "2026-12-13"
   website: "https://github.com/cristianoetzo/ExemplaLabEdu_ai"
   repo: "https://github.com/cristianoetzo/ExemplaLabEdu_ai"
@@ -85,8 +85,8 @@ x-casaos:
   author: Exempla Lab
   developer: ExemplaLabEdu AI
   release_notes:
-    it_IT: "Versione 1.5.1: migliorato l’assistente AI con supporto nativo Ollama, disattivazione Thinking predefinita per Qwen3, contesto e timeout configurabili."
-    en_US: "Version 1.5.1: improved AI assistant with native Ollama support, default Thinking disabled for Qwen3, and configurable context and timeout."
+    it_IT: "Versione 1.5.2: corretto il calendario, migliorate le validazioni anagrafiche, limitato l’accesso dei docenti alle sole lezioni assegnate, protetto l’archivio documentale, introdotte migrazioni PostgreSQL versionate e resa più robusta la configurazione AI/Ollama."
+    en_US: "Version 1.5.2: fixed the course calendar, improved personal data validation, scoped teacher access to assigned lessons, protected the document archive, added versioned PostgreSQL migrations, and hardened AI/Ollama configuration."
 
 volumes:
   exemplalabedu_ai_data:
