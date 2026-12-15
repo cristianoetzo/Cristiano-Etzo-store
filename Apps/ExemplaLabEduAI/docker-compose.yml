@@ -2,7 +2,7 @@ name: exemplalabedu-ai
 
 services:
   web:
-    image: ghcr.io/cristianoetzo/exemplalabedu-ai:1.6.0
+    image: ghcr.io/cristianoetzo/exemplalabedu-ai:sha-62b7ace82662a0cb2d2e69d77fe5ac0e3e3cb4afab364316b6770ef7f688c20b
     container_name: exemplalabedu-ai
     restart: unless-stopped
     ports:
@@ -60,8 +60,8 @@ x-casaos:
     - amd64
     - arm64
   category: Productivity
-  version: "1.6.0"
-  update_at: "2026-12-13"
+  version: "1.6.1"
+  update_at: "2026-12-15"
   website: "https://github.com/cristianoetzo/ExemplaLabEdu_ai"
   repo: "https://github.com/cristianoetzo/ExemplaLabEdu_ai"
   docs: "https://github.com/cristianoetzo/ExemplaLabEdu_ai/blob/main/README.md"
@@ -87,8 +87,8 @@ x-casaos:
   author: Exempla Lab
   developer: ExemplaLabEdu AI
   release_notes:
-    it_IT: "Versione 1.6.0: backup PostgreSQL automatici giornalieri con ripristino protetto; modelli documentali riutilizzabili e generazione DOCX; avvisi per documenti scaduti e in scadenza; gestione centralizzata degli errori e test automatici."
-    en_US: "Version 1.6.0: automatic daily PostgreSQL backups with protected restore; reusable document templates and DOCX generation; alerts for expired and expiring documents; centralized error handling and automated tests."
+    it_IT: "Versione 1.6.1: corretto il caricamento dei router legacy ripristinando la compatibilità SessionLocal; aggiunto un controllo automatico delle dipendenze condivise dei router. Include tutte le funzionalità della versione 1.6.0."
+    en_US: "Version 1.6.1: fixed legacy router loading by restoring SessionLocal compatibility and added automated checks for shared router dependencies. Includes all features from version 1.6.0."
 
 volumes:
   exemplalabedu_ai_data:
