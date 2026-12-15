@@ -18,6 +18,8 @@ services:
       INSTALL_DATABASE_MAINTENANCE_DB: "postgres"
       INSTALL_DATABASE_ADMIN_USER: "postgres"
       INSTALL_DATABASE_APP_USER: "exemplalabedu_app"
+      # Impostare COOKIE_SECURE=1 solo se l'accesso avviene sempre tramite HTTPS.
+      # Il valore 0 mantiene compatibilità con l'accesso HTTP locale, ma non protegge il trasporto.
       COOKIE_SECURE: "${COOKIE_SECURE:-0}"
       PYTHONUNBUFFERED: "1"
       APP_BASE_URL: "${APP_BASE_URL:-}"
@@ -75,20 +77,22 @@ x-casaos:
       gestione di corsi, allievi, docenti, lezioni, presenze, documenti,
       esami e rendicontazione, modelli documentali riutilizzabili, generazione
       DOCX e avvisi sulle scadenze. Include backup giornalieri PostgreSQL,
-      verifica dei dump e ripristino protetto. Si collega al servizio PostgreSQL
-      già presente su ZimaOS e conserva la password in un volume protetto.
+      verifica dei dump e ripristino protetto. L'accesso HTTP è pensato per
+      reti locali fidate: per l'accesso remoto configurare HTTPS tramite
+      reverse proxy o Tailscale Serve e impostare COOKIE_SECURE=1.
     en_US: >-
       Training agency management system with a dedicated PostgreSQL database,
       course, student, teacher, lesson, attendance, document, exam and
       reporting, reusable document templates, DOCX generation and expiry
-      alerts. Includes daily PostgreSQL backups, verified dumps, protected
-      restore, and guided first administrator setup. Connects to the existing
-      PostgreSQL service on ZimaOS and stores the password in a protected volume.
+      alerts. Includes daily PostgreSQL backups, verified dumps and protected
+      restore. HTTP access is intended for trusted local networks: for remote
+      access configure HTTPS through a reverse proxy or Tailscale Serve and
+      set COOKIE_SECURE=1.
   author: Exempla Lab
   developer: ExemplaLabEdu AI
   release_notes:
-    it_IT: "Versione 1.6.1: corretto il caricamento dei router legacy ripristinando la compatibilità SessionLocal; aggiunto un controllo automatico delle dipendenze condivise dei router. Include tutte le funzionalità della versione 1.6.0."
-    en_US: "Version 1.6.1: fixed legacy router loading by restoring SessionLocal compatibility and added automated checks for shared router dependencies. Includes all features from version 1.6.0."
+    it_IT: "Versione 1.6.1: corretto il caricamento dei router legacy ripristinando la compatibilità SessionLocal; aggiunto un controllo automatico delle dipendenze condivise dei router. Per accesso remoto HTTPS impostare COOKIE_SECURE=1. Include tutte le funzionalità della versione 1.6.0."
+    en_US: "Version 1.6.1: fixed legacy router loading by restoring SessionLocal compatibility and added automated checks for shared router dependencies. For remote HTTPS access set COOKIE_SECURE=1. Includes all features from version 1.6.0."
 
 volumes:
   exemplalabedu_ai_data:
