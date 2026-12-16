@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   build-store:
-    runs-on: ubuntu-latest
+    runs-on: avrea-ubuntu-latest-2-vcpu
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
