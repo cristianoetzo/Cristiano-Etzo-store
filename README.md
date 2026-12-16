@@ -19,6 +19,20 @@ Il repository e il catalogo GitHub Pages sono pubblici. Non inserire credenziali
 
 Le immagini Docker sono pubblicate separatamente su GitHub Container Registry (GHCR). Il workflow del catalogo pubblica soltanto i metadati e i file dell'App Store, non ricostruisce le immagini applicative.
 
+## Sicurezza accesso remoto — ExemplaLabEdu AI
+
+Il Compose dello Store pubblica la porta 18083 in HTTP per consentire l'accesso dalla rete locale e l'apertura dalla scheda applicazione ZimaOS. Questa modalità **non cifra il traffico**: non esporre la porta direttamente su Internet e non completare il wizard iniziale su una rete non fidata, perché vengono inserite credenziali amministrative PostgreSQL.
+
+Per l'accesso remoto:
+1. Configurare un reverse proxy HTTPS davanti all'applicazione oppure usare Tailscale Serve con certificato HTTPS.
+2. Verificare che l'URL pubblico funzioni in HTTPS prima di modificare i cookie.
+3. Impostare `COOKIE_SECURE=1` nell'ambiente del servizio `web` (nel Compose dello Store, sostituire il valore interpolato con `"1"` oppure definire la variabile nel file ambiente supportato dall'installazione).
+4. Riavviare il solo servizio applicativo e verificare login, logout e scadenza sessione.
+
+Con `COOKIE_SECURE=1`, i cookie di sessione vengono marcati Secure e il middleware abilita HSTS. Il browser non invierà più il cookie su HTTP: se si imposta il flag prima di predisporre HTTPS, il login tramite HTTP non funzionerà. Lasciare `COOKIE_SECURE=0` solo per accessi HTTP in una LAN isolata/fidata; non è una configurazione sicura per Internet.
+
+La porta host 18083 resta necessaria per l'integrazione con la scheda ZimaOS e per l'accesso LAN. Non è possibile sostituire il protocollo HTTP del manifest con HTTPS senza predisporre un endpoint TLS reale: impostare semplicemente `scheme: https` non abilita TLS nel container.
+
 ## Repository applicazioni
 
 - [ExemplaLabEdu](https://github.com/cristianoetzo/ExemplaLabEdu)
