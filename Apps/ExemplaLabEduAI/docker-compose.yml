@@ -2,7 +2,7 @@ name: exemplalabedu-ai
 
 services:
   web:
-    image: ghcr.io/cristianoetzo/exemplalabedu-ai:1.7.0
+    image: ghcr.io/cristianoetzo/exemplalabedu-ai:1.8.0
     container_name: exemplalabedu-ai
     restart: unless-stopped
     ports:
@@ -72,7 +72,7 @@ x-casaos:
     - amd64
     - arm64
   category: Productivity
-  version: "1.7.0"
+  version: "1.8.0"
   update_at: "2026-12-17"
   website: "https://github.com/cristianoetzo/ExemplaLabEdu_ai"
   repo: "https://github.com/cristianoetzo/ExemplaLabEdu_ai"
@@ -101,8 +101,8 @@ x-casaos:
   author: Exempla Lab
   developer: ExemplaLabEdu AI
   release_notes:
-    it_IT: "Versione 1.7.0 (build del 17/12/2026): interfaccia ridisegnata con menu unico, calendario settimanale con trascinamento, sedi e aule, banca quiz per ADA e prove d'esame, dispense e area allievo, stage con aziende, tutor e convenzioni dal modello dell'ente, lezioni online con BigBlueButton e registro presenze, invio email da Impostazioni, lettera d'incarico docente e verbali della commissione CV01-CV04; date calcolate sul fuso italiano e documenti di accreditamento inclusi nei backup. Il database resta il PostgreSQL esterno già usato. Per accesso remoto HTTPS impostare COOKIE_SECURE=1 e, dietro reverse proxy, TRUSTED_PROXY_IPS."
-    en_US: "Version 1.7.0 (17/12/2026 build): redesigned interface with a single menu, weekly calendar with drag and drop, sites and rooms, quiz bank per ADA and exam papers, handouts and student area, internships with host companies, tutors and agreements from the agency template, online lessons with BigBlueButton and attendance log, email sending from Settings, teacher assignment letter and CV01-CV04 assessment board reports; dates follow the Italian time zone and accreditation files are included in backups. The database stays the existing external PostgreSQL. For remote HTTPS access set COOKIE_SECURE=1 and, behind a reverse proxy, TRUSTED_PROXY_IPS."
+    it_IT: "Versione 1.8.0 (17/12/2026): calcolo e verifica del codice fiscale per allievi, docenti e candidature; pulsante «Candidati a un'edizione» nella pagina di accesso con curriculum e un altro documento allegabili alla candidatura; ritiri con data e motivo; ore di teoria e pratica dei moduli nei costi di aula e laboratorio; sede dell'edizione. Comprende tutte le novità della 1.7 (interfaccia ridisegnata, calendario, sedi e aule, quiz, dispense e area allievo, stage e convenzioni, lezioni online BigBlueButton, email, incarico docente, verbali CV01-CV04). Il database resta il PostgreSQL esterno già usato; le migrazioni partono da sole. Per accesso remoto HTTPS impostare COOKIE_SECURE=1 e, dietro reverse proxy, TRUSTED_PROXY_IPS."
+    en_US: "Version 1.8.0 (17/12/2026): tax code calculation and check for students, teachers and applications; «Apply for an edition» button on the login page with CV and one more document attachable to the application; withdrawals with date and reason; theory and practice hours of modules in classroom and lab costs; edition venue. Includes all 1.7 features (redesigned interface, calendar, sites and rooms, quizzes, handouts and student area, internships and agreements, BigBlueButton online lessons, email, teacher assignment letter, CV01-CV04 board reports). The database stays the existing external PostgreSQL; migrations run automatically. For remote HTTPS access set COOKIE_SECURE=1 and, behind a reverse proxy, TRUSTED_PROXY_IPS."
 
 volumes:
   exemplalabedu_ai_data:
