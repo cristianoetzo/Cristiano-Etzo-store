@@ -2,7 +2,7 @@ name: exemplalabedu-ai
 
 services:
   web:
-    image: ghcr.io/cristianoetzo/exemplalabedu-ai:sha-17e4f007c7c299cbe0e02107a97cad3be73bede733efb069615f00533412b9fc
+    image: ghcr.io/cristianoetzo/exemplalabedu-ai:sha-8803aec79e7d564a35aac6e05f5dac84e24332089f8383b71172df6399b10080
     container_name: exemplalabedu-ai
     restart: unless-stopped
     ports:
@@ -21,8 +21,18 @@ services:
       # Impostare COOKIE_SECURE=1 solo se l'accesso avviene sempre tramite HTTPS.
       # Il valore 0 mantiene compatibilità con l'accesso HTTP locale, ma non protegge il trasporto.
       COOKIE_SECURE: "${COOKIE_SECURE:-0}"
+      # Solo IP/CIDR dei reverse proxy che collegano direttamente al container.
+      TRUSTED_PROXY_IPS: "${TRUSTED_PROXY_IPS:-}"
       PYTHONUNBUFFERED: "1"
+      # Fuso orario dell'agenzia (usato dalle versioni che lo supportano).
+      APP_TIMEZONE: "${APP_TIMEZONE:-Europe/Rome}"
+      AUTO_BACKUP_ENABLED: "${AUTO_BACKUP_ENABLED:-1}"
+      AUTO_BACKUP_INTERVAL_SECONDS: "${AUTO_BACKUP_INTERVAL_SECONDS:-300}"
       APP_BASE_URL: "${APP_BASE_URL:-}"
+      # Lezioni online (BigBlueButton), usato dalle versioni che lo supportano.
+      ONLINE_ATTENDANCE_POLLING: "${ONLINE_ATTENDANCE_POLLING:-1}"
+      ONLINE_ATTENDANCE_INTERVAL_SECONDS: "${ONLINE_ATTENDANCE_INTERVAL_SECONDS:-30}"
+      # SMTP_* e AI_*: valori di partenza; quanto salvato in Impostazioni ha la precedenza.
       SMTP_HOST: "${SMTP_HOST:-}"
       SMTP_PORT: "${SMTP_PORT:-587}"
       SMTP_USERNAME: "${SMTP_USERNAME:-}"
@@ -63,7 +73,7 @@ x-casaos:
     - arm64
   category: Productivity
   version: "1.6.1"
-  update_at: "2026-12-15"
+  update_at: "2026-12-17"
   website: "https://github.com/cristianoetzo/ExemplaLabEdu_ai"
   repo: "https://github.com/cristianoetzo/ExemplaLabEdu_ai"
   docs: "https://github.com/cristianoetzo/ExemplaLabEdu_ai/blob/main/README.md"
@@ -91,8 +101,8 @@ x-casaos:
   author: Exempla Lab
   developer: ExemplaLabEdu AI
   release_notes:
-    it_IT: "Versione 1.6.1: corretto il caricamento dei router legacy ripristinando la compatibilità SessionLocal; aggiunto un controllo automatico delle dipendenze condivise dei router. Per accesso remoto HTTPS impostare COOKIE_SECURE=1. Include tutte le funzionalità della versione 1.6.0."
-    en_US: "Version 1.6.1: fixed legacy router loading by restoring SessionLocal compatibility and added automated checks for shared router dependencies. For remote HTTPS access set COOKIE_SECURE=1. Includes all features from version 1.6.0."
+    it_IT: "Versione 1.6.1 (build del 16/12/2026): assistente AI locale configurabile da Impostazioni (Ollama o server compatibile OpenAI), codice di installazione monouso mostrato nei log del container, logout che invalida la sessione, importi della rendicontazione in Decimal, stato dei backup in Impostazioni, backup automatici. Il database resta il PostgreSQL esterno già usato. Per accesso remoto HTTPS impostare COOKIE_SECURE=1 e, dietro reverse proxy, TRUSTED_PROXY_IPS."
+    en_US: "Version 1.6.1 (16/12/2026 build): local AI assistant configurable from Settings (Ollama or OpenAI-compatible server), one-time setup code printed in the container logs, logout invalidates the session, Decimal amounts in reporting, backup status in Settings, automatic backups. The database stays the existing external PostgreSQL. For remote HTTPS access set COOKIE_SECURE=1 and, behind a reverse proxy, TRUSTED_PROXY_IPS."
 
 volumes:
   exemplalabedu_ai_data:
