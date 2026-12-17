@@ -2,7 +2,7 @@ name: exemplalabedu-ai
 
 services:
   web:
-    image: ghcr.io/cristianoetzo/exemplalabedu-ai:1.10.0
+    image: ghcr.io/cristianoetzo/exemplalabedu-ai:1.13.0
     container_name: exemplalabedu-ai
     restart: unless-stopped
     ports:
@@ -72,7 +72,7 @@ x-casaos:
     - amd64
     - arm64
   category: Productivity
-  version: "1.10.0"
+  version: "1.13.0"
   update_at: "2026-12-17"
   website: "https://github.com/cristianoetzo/ExemplaLabEdu_ai"
   repo: "https://github.com/cristianoetzo/ExemplaLabEdu_ai"
@@ -101,8 +101,8 @@ x-casaos:
   author: Exempla Lab
   developer: ExemplaLabEdu AI
   release_notes:
-    it_IT: "Versione 1.10.0 (17/12/2026): esportazione in CSV della banca domande dei quiz (tutto il corso o un modulo) e cancellazione della banca, riservate all'amministratore; le domande già usate restano disattivate. Più sicurezza: la documentazione automatica delle API non è più pubblica e ogni pagina ha una regola di accesso verificata. Dalla 1.9: pagine più reattive con più utenti, nuovi indici del database, importazione CSV delle domande per ADA, limite della FAD sulle ore di teoria. Comprende la 1.8 (codice fiscale, candidature con allegati, ritiri con motivo, ore di teoria e pratica, sede dell'edizione) e la 1.7. Il database resta il PostgreSQL esterno già usato; le migrazioni partono da sole. Per accesso remoto HTTPS impostare COOKIE_SECURE=1 e, dietro reverse proxy, TRUSTED_PROXY_IPS."
-    en_US: "Version 1.10.0 (17/12/2026): CSV export of the quiz question bank (whole course or one module) and bank deletion, for administrators only; questions already used stay deactivated. More security: the automatic API documentation is no longer public and every page has a verified access rule. From 1.9: more responsive pages with many users, new database indexes, CSV question import by ADA, distance learning capped on theory hours. Includes 1.8 (tax code, applications with attachments, withdrawals with reason, theory and practice hours, edition venue) and 1.7. The database stays the existing external PostgreSQL; migrations run automatically. For remote HTTPS access set COOKIE_SECURE=1 and, behind a reverse proxy, TRUSTED_PROXY_IPS."
+    it_IT: "Versione 1.13.0 (17/12/2026): pagamenti degli allievi a rate con piani per iscrizione e per edizione, incassi, annullamenti e rate scadute nello scadenziario. Dalla 1.12: stage per allievo con ore dal registro cartaceo e soglia dello stage nella frequenza. Dalla 1.11: registro didattico, chiusura con la richiesta esami, ammissione in deroga, attestati di frequenza, allievi a rischio in dashboard, scheda unica dell'edizione. Dalla 1.10: esportazione e cancellazione della banca domande dei quiz, API non più pubbliche. Comprende anche 1.9, 1.8 e 1.7. Il database resta il PostgreSQL esterno già usato; le migrazioni partono da sole. Per accesso remoto HTTPS impostare COOKIE_SECURE=1 e, dietro reverse proxy, TRUSTED_PROXY_IPS."
+    en_US: "Version 1.13.0 (17/12/2026): student instalment payments with plans per enrollment and per edition, receipts, cancellations and overdue instalments in the deadlines list. From 1.12: internships per student with hours from the paper register and internship threshold in attendance. From 1.11: teaching register, closing with the exam request, admission by exception, attendance certificates, at-risk students on the dashboard, single edition page. From 1.10: quiz question bank export and deletion, API no longer public. Also includes 1.9, 1.8 and 1.7. The database stays the existing external PostgreSQL; migrations run automatically. For remote HTTPS access set COOKIE_SECURE=1 and, behind a reverse proxy, TRUSTED_PROXY_IPS."
 
 volumes:
   exemplalabedu_ai_data:
