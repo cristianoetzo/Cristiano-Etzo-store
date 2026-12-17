@@ -2,7 +2,7 @@ name: exemplalabedu-ai
 
 services:
   web:
-    image: ghcr.io/cristianoetzo/exemplalabedu-ai:sha-8803aec79e7d564a35aac6e05f5dac84e24332089f8383b71172df6399b10080
+    image: ghcr.io/cristianoetzo/exemplalabedu-ai:sha-451d6fd7a1883b1d6a786062ceec02ca42127b1f84c3c9b5c677621b2c514213
     container_name: exemplalabedu-ai
     restart: unless-stopped
     ports:
@@ -72,7 +72,7 @@ x-casaos:
     - amd64
     - arm64
   category: Productivity
-  version: "1.6.1"
+  version: "1.7.0"
   update_at: "2026-12-17"
   website: "https://github.com/cristianoetzo/ExemplaLabEdu_ai"
   repo: "https://github.com/cristianoetzo/ExemplaLabEdu_ai"
@@ -101,8 +101,8 @@ x-casaos:
   author: Exempla Lab
   developer: ExemplaLabEdu AI
   release_notes:
-    it_IT: "Versione 1.6.1 (build del 16/12/2026): assistente AI locale configurabile da Impostazioni (Ollama o server compatibile OpenAI), codice di installazione monouso mostrato nei log del container, logout che invalida la sessione, importi della rendicontazione in Decimal, stato dei backup in Impostazioni, backup automatici. Il database resta il PostgreSQL esterno già usato. Per accesso remoto HTTPS impostare COOKIE_SECURE=1 e, dietro reverse proxy, TRUSTED_PROXY_IPS."
-    en_US: "Version 1.6.1 (16/12/2026 build): local AI assistant configurable from Settings (Ollama or OpenAI-compatible server), one-time setup code printed in the container logs, logout invalidates the session, Decimal amounts in reporting, backup status in Settings, automatic backups. The database stays the existing external PostgreSQL. For remote HTTPS access set COOKIE_SECURE=1 and, behind a reverse proxy, TRUSTED_PROXY_IPS."
+    it_IT: "Versione 1.7.0 (build del 17/12/2026): interfaccia ridisegnata con menu unico, calendario settimanale con trascinamento, sedi e aule, banca quiz per ADA e prove d'esame, dispense e area allievo, stage con aziende, tutor e convenzioni dal modello dell'ente, lezioni online con BigBlueButton e registro presenze, invio email da Impostazioni, lettera d'incarico docente e verbali della commissione CV01-CV04. Il database resta il PostgreSQL esterno già usato. Per accesso remoto HTTPS impostare COOKIE_SECURE=1 e, dietro reverse proxy, TRUSTED_PROXY_IPS."
+    en_US: "Version 1.7.0 (17/12/2026 build): redesigned interface with a single menu, weekly calendar with drag and drop, sites and rooms, quiz bank per ADA and exam papers, handouts and student area, internships with host companies, tutors and agreements from the agency template, online lessons with BigBlueButton and attendance log, email sending from Settings, teacher assignment letter and CV01-CV04 assessment board reports. The database stays the existing external PostgreSQL. For remote HTTPS access set COOKIE_SECURE=1 and, behind a reverse proxy, TRUSTED_PROXY_IPS."
 
 volumes:
   exemplalabedu_ai_data:
