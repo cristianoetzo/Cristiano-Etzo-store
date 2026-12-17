@@ -5,7 +5,7 @@ Catalogo personale di applicazioni per ZimaOS App Store V2.
 ## Applicazioni
 
 - **ExemplaLabEdu** — gestionale per agenzie formative.
-- **ExemplaLabEdu AI** — gestionale per agenzie formative con database PostgreSQL 17 dedicato e configurazione iniziale guidata.
+- **ExemplaLabEdu AI** — gestionale per agenzie formative che usa un server PostgreSQL già presente su ZimaOS (container `postgresql`, rete `postgresql_default`) e una configurazione iniziale guidata.
 - **Riepiloghi SIMI** — riepiloghi di ore, trasferte e costi del personale.
 - **Simi Is Back OMV** — edizione per OpenMediaVault.
 
@@ -18,6 +18,16 @@ URL pubblico: https://cristianoetzo.github.io/Cristiano-Etzo-store/
 Il repository e il catalogo GitHub Pages sono pubblici. Non inserire credenziali, chiavi, backup o dati personali. I dati delle applicazioni rimangono nei volumi persistenti del dispositivo ZimaOS.
 
 Le immagini Docker sono pubblicate separatamente su GitHub Container Registry (GHCR). Il workflow del catalogo pubblica soltanto i metadati e i file dell'App Store, non ricostruisce le immagini applicative.
+
+## Prima installazione — ExemplaLabEdu AI
+
+1. Su ZimaOS deve essere già installato PostgreSQL, con il container `postgresql` collegato alla rete Docker `postgresql_default`. Senza questa rete l'installazione si interrompe.
+2. Installare l'app dallo Store e aprire `http://IP_ZIMAOS:18083`.
+3. Il wizard chiede un **codice di installazione monouso**: si legge nei log del container `exemplalabedu-ai` (riga "Codice di installazione: …", visibile in ZimaOS dai log dell'app o con `docker logs exemplalabedu-ai`).
+4. Inserire la password dell'utente amministratore di PostgreSQL: il wizard crea il database `exemplalabedu` e il ruolo `exemplalabedu_app` con una password generata, poi salva la connessione in `/app/data/database.env`.
+5. Creare il primo utente amministratore del gestionale.
+
+Gli aggiornamenti mantengono i dati: il database resta nel server PostgreSQL esterno e i file nel volume `exemplalabedu_ai_data`.
 
 ## Sicurezza accesso remoto — ExemplaLabEdu AI
 
