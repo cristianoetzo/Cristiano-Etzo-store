@@ -2,7 +2,7 @@ name: exemplalabedu-ai
 
 services:
   web:
-    image: ghcr.io/cristianoetzo/exemplalabedu-ai:1.13.0
+    image: ghcr.io/cristianoetzo/exemplalabedu-ai:1.18.0
     container_name: exemplalabedu-ai
     restart: unless-stopped
     ports:
@@ -72,7 +72,7 @@ x-casaos:
     - amd64
     - arm64
   category: Productivity
-  version: "1.13.0"
+  version: "1.18.0"
   update_at: "2026-12-17"
   website: "https://github.com/cristianoetzo/ExemplaLabEdu_ai"
   repo: "https://github.com/cristianoetzo/ExemplaLabEdu_ai"
@@ -101,8 +101,8 @@ x-casaos:
   author: Exempla Lab
   developer: ExemplaLabEdu AI
   release_notes:
-    it_IT: "Versione 1.13.0 (17/12/2026): pagamenti degli allievi a rate con piani per iscrizione e per edizione, incassi, annullamenti e rate scadute nello scadenziario. Dalla 1.12: stage per allievo con ore dal registro cartaceo e soglia dello stage nella frequenza. Dalla 1.11: registro didattico, chiusura con la richiesta esami, ammissione in deroga, attestati di frequenza, allievi a rischio in dashboard, scheda unica dell'edizione. Dalla 1.10: esportazione e cancellazione della banca domande dei quiz, API non più pubbliche. Comprende anche 1.9, 1.8 e 1.7. Il database resta il PostgreSQL esterno già usato; le migrazioni partono da sole. Per accesso remoto HTTPS impostare COOKIE_SECURE=1 e, dietro reverse proxy, TRUSTED_PROXY_IPS."
-    en_US: "Version 1.13.0 (17/12/2026): student instalment payments with plans per enrollment and per edition, receipts, cancellations and overdue instalments in the deadlines list. From 1.12: internships per student with hours from the paper register and internship threshold in attendance. From 1.11: teaching register, closing with the exam request, admission by exception, attendance certificates, at-risk students on the dashboard, single edition page. From 1.10: quiz question bank export and deletion, API no longer public. Also includes 1.9, 1.8 and 1.7. The database stays the existing external PostgreSQL; migrations run automatically. For remote HTTPS access set COOKIE_SECURE=1 and, behind a reverse proxy, TRUSTED_PROXY_IPS."
+    it_IT: "Versione 1.18.0 (17/12/2026): scadenziario con accreditamenti a 90 giorni, scadenza dell'accreditamento delle sedi, convenzioni di stage e documenti di aziende e sedi. Dalla 1.14 alla 1.17: calendario iCal in abbonamento per docenti e allievi, lezioni ricorrenti con festività saltate e controllo dei conflitti, avvisi email agli allievi con storico, ore effettive dei docenti confrontate con gli incarichi, fascicolo dell'allievo. Comprende le versioni precedenti: pagamenti a rate, stage per allievo, registro didattico e attestati, quiz, lezioni online. Il database resta il PostgreSQL esterno già usato; le migrazioni partono da sole. Per accesso remoto HTTPS impostare COOKIE_SECURE=1 e, dietro reverse proxy, TRUSTED_PROXY_IPS."
+    en_US: "Version 1.18.0 (17/12/2026): deadlines list with accreditations 90 days ahead, site accreditation expiry, internship agreements and company and site documents. From 1.14 to 1.17: subscribable iCal calendar for teachers and students, recurring lessons skipping holidays with conflict checks, email notices to students with history, actual teacher hours compared with assignments, student file. Includes earlier versions: instalment payments, internships per student, teaching register and certificates, quizzes, online lessons. The database stays the existing external PostgreSQL; migrations run automatically. For remote HTTPS access set COOKIE_SECURE=1 and, behind a reverse proxy, TRUSTED_PROXY_IPS."
 
 volumes:
   exemplalabedu_ai_data:
