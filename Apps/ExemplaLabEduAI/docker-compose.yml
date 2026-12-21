@@ -67,7 +67,7 @@ x-casaos:
   title:
     it_IT: ExemplaLabEdu AI
     en_US: ExemplaLabEdu AI
-  icon: icon.svg
+  icon: icon.png
   architectures:
     - amd64
     - arm64
