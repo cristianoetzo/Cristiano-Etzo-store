@@ -2,13 +2,16 @@ name: exemplalabedu-ai
 
 services:
   web:
-    image: ghcr.io/cristianoetzo/exemplalabedu-ai:1.25.2
+    image: ghcr.io/cristianoetzo/exemplalabedu-ai:1.31.0
     container_name: exemplalabedu-ai
     restart: unless-stopped
     ports:
       - "18083:8000"
     volumes:
       - exemplalabedu_ai_data:/app/data
+      # Copia automatica dei backup su un disco USB o un secondo disco: aggiungere dalle
+      # impostazioni dell'app in ZimaOS un volume con la cartella del disco e /backup-esterno
+      # come percorso nel container. Per un altro PC o NAS basta la cartella condivisa SMB.
     environment:
       APP_NAME: "ExemplaLabEdu AI"
       DATABASE_URL_FILE: "/app/data/database.env"
@@ -27,6 +30,8 @@ services:
       # Fuso orario dell'agenzia (usato dalle versioni che lo supportano).
       APP_TIMEZONE: "${APP_TIMEZONE:-Europe/Rome}"
       AUTO_BACKUP_ENABLED: "${AUTO_BACKUP_ENABLED:-1}"
+      # Dimensione massima (MB) di un backup caricato da Impostazioni per il ripristino.
+      BACKUP_UPLOAD_MAX_MB: "${BACKUP_UPLOAD_MAX_MB:-4096}"
       AUTO_BACKUP_INTERVAL_SECONDS: "${AUTO_BACKUP_INTERVAL_SECONDS:-300}"
       APP_BASE_URL: "${APP_BASE_URL:-}"
       # Lezioni online (BigBlueButton), usato dalle versioni che lo supportano.
@@ -40,6 +45,8 @@ services:
       SMTP_FROM: "${SMTP_FROM:-}"
       SMTP_STARTTLS: "${SMTP_STARTTLS:-1}"
       SMTP_USE_SSL: "${SMTP_USE_SSL:-0}"
+      # 0 spegne tutte le funzioni AI finché non si sceglie da Impostazioni.
+      AI_FEATURES_ENABLED: "${AI_FEATURES_ENABLED:-1}"
       AI_BASE_URL: "${AI_BASE_URL:-}"
       AI_MODEL: "${AI_MODEL:-}"
       AI_API_KEY: "${AI_API_KEY:-}"
@@ -72,7 +79,7 @@ x-casaos:
     - amd64
     - arm64
   category: Productivity
-  version: "1.25.2"
+  version: "1.31.0"
   update_at: "2026-12-21"
   website: "https://github.com/cristianoetzo/ExemplaLabEdu_ai"
   repo: "https://github.com/cristianoetzo/ExemplaLabEdu_ai"
@@ -87,7 +94,9 @@ x-casaos:
       gestione di corsi, allievi, docenti, lezioni, presenze, documenti,
       esami e rendicontazione, modelli documentali riutilizzabili, generazione
       DOCX e avvisi sulle scadenze. Include backup giornalieri PostgreSQL,
-      verifica dei dump e ripristino protetto. L'accesso HTTP è pensato per
+      verifica dei dump e ripristino protetto, con copia automatica
+      fuori dal NAS (cartella condivisa SMB oppure disco montato su
+      /backup-esterno). L'accesso HTTP è pensato per
       reti locali fidate: per l'accesso remoto configurare HTTPS tramite
       reverse proxy o Tailscale Serve e impostare COOKIE_SECURE=1.
     en_US: >-
@@ -95,14 +104,15 @@ x-casaos:
       course, student, teacher, lesson, attendance, document, exam and
       reporting, reusable document templates, DOCX generation and expiry
       alerts. Includes daily PostgreSQL backups, verified dumps and protected
-      restore. HTTP access is intended for trusted local networks: for remote
+      restore, with automatic copy off the NAS (SMB share or a disk mounted at
+      /backup-esterno). HTTP access is intended for trusted local networks: for remote
       access configure HTTPS through a reverse proxy or Tailscale Serve and
       set COOKIE_SECURE=1.
   author: Exempla Lab
   developer: ExemplaLabEdu AI
   release_notes:
-    it_IT: "Versione 1.25.2 (21/12/2026): app mobile per docenti e allievi su /app (installabile sul telefono): registro e monte ore per i docenti, lezioni, quiz e dispense per gli allievi. Nuovo stile ExemplaLab Edu con logo e tema chiaro/scuro. Dalla 1.24.1 alla 1.25.2: correzioni (ricerca documenti, incassi già registrati, permessi), maggiore affidabilità e manutenzione. 1.22.0: modulo di stage nel corso con le ore. 1.21.0: dashboard ridisegnata con filtro sede e periodo, numeri chiave, Da fare ed edizioni con avanzamento. 1.20.1: correzioni di sicurezza e controlli su lezioni e registro. 1.20.0: graduatoria delle candidature con punteggi, soglia, posti e iscrizione degli ammessi; questionari di gradimento anonimi per edizione con report per docente. Dalla 1.14 alla 1.18: scadenze di accreditamenti, sedi, convenzioni e documenti, calendario iCal in abbonamento, lezioni ricorrenti, avvisi email agli allievi, ore dei docenti rispetto agli incarichi, fascicolo dell'allievo. Comprende le versioni precedenti: pagamenti a rate, stage per allievo, registro didattico e attestati, quiz, lezioni online. Il database resta il PostgreSQL esterno già usato; le migrazioni partono da sole. Per accesso remoto HTTPS impostare COOKIE_SECURE=1 e, dietro reverse proxy, TRUSTED_PROXY_IPS."
-    en_US: "Version 1.25.2 (21/12/2026): mobile app for teachers and students at /app (installable on the phone): register and hours for teachers, lessons, quizzes and handouts for students. New ExemplaLab Edu style with logo and light/dark theme. From 1.24.1 to 1.25.2: fixes (document search, already recorded payments, permissions), better reliability and maintenance. 1.22.0: internship module in the course with hours. 1.21.0: redesigned dashboard with site and period filter, key figures, to-do list and edition progress. 1.20.1: security fixes and lesson and register checks. 1.20.0: applicant ranking with scores, pass mark, seats and enrolment of admitted applicants; anonymous satisfaction surveys per edition with per-teacher report. From 1.14 to 1.18: accreditation, site, agreement and document deadlines, subscribable iCal calendar, recurring lessons, email notices to students, teacher hours vs assignments, student file. Includes earlier versions: instalment payments, internships per student, teaching register and certificates, quizzes, online lessons. The database stays the existing external PostgreSQL; migrations run automatically. For remote HTTPS access set COOKIE_SECURE=1 and, behind a reverse proxy, TRUSTED_PROXY_IPS."
+    it_IT: "Versione 1.31.0 (21/12/2026): copia automatica dei backup fuori dal NAS, su una cartella condivisa SMB o su un disco montato su /backup-esterno, con verifica e avviso in dashboard se le copie si fermano. 1.30.0: ricevuta stampabile degli incassi. 1.29.0: caricamento e ripristino di un backup dal web. 1.28.0: pulsante Esporta per scaricare i backup. 1.27.0: interruttore generale delle funzioni AI. 1.26.0: bozze di domande quiz generate con l'AI da una dispensa. 1.25.2: app mobile per docenti e allievi su /app (installabile sul telefono): registro e monte ore per i docenti, lezioni, quiz e dispense per gli allievi. Nuovo stile ExemplaLab Edu con logo e tema chiaro/scuro. Dalla 1.24.1 alla 1.25.2: correzioni (ricerca documenti, incassi già registrati, permessi), maggiore affidabilità e manutenzione. 1.22.0: modulo di stage nel corso con le ore. 1.21.0: dashboard ridisegnata con filtro sede e periodo, numeri chiave, Da fare ed edizioni con avanzamento. 1.20.1: correzioni di sicurezza e controlli su lezioni e registro. 1.20.0: graduatoria delle candidature con punteggi, soglia, posti e iscrizione degli ammessi; questionari di gradimento anonimi per edizione con report per docente. Dalla 1.14 alla 1.18: scadenze di accreditamenti, sedi, convenzioni e documenti, calendario iCal in abbonamento, lezioni ricorrenti, avvisi email agli allievi, ore dei docenti rispetto agli incarichi, fascicolo dell'allievo. Comprende le versioni precedenti: pagamenti a rate, stage per allievo, registro didattico e attestati, quiz, lezioni online. Il database resta il PostgreSQL esterno già usato; le migrazioni partono da sole. Per accesso remoto HTTPS impostare COOKIE_SECURE=1 e, dietro reverse proxy, TRUSTED_PROXY_IPS."
+    en_US: "Version 1.31.0 (21/12/2026): automatic backup copy off the NAS, to an SMB share or a disk mounted at /backup-esterno, verified, with a dashboard warning if copies stop. 1.30.0: printable payment receipt. 1.29.0: upload and restore a backup from the web. 1.28.0: Export button to download backups. 1.27.0: master switch for AI features. 1.26.0: AI-generated quiz question drafts from a handout. 1.25.2: mobile app for teachers and students at /app (installable on the phone): register and hours for teachers, lessons, quizzes and handouts for students. New ExemplaLab Edu style with logo and light/dark theme. From 1.24.1 to 1.25.2: fixes (document search, already recorded payments, permissions), better reliability and maintenance. 1.22.0: internship module in the course with hours. 1.21.0: redesigned dashboard with site and period filter, key figures, to-do list and edition progress. 1.20.1: security fixes and lesson and register checks. 1.20.0: applicant ranking with scores, pass mark, seats and enrolment of admitted applicants; anonymous satisfaction surveys per edition with per-teacher report. From 1.14 to 1.18: accreditation, site, agreement and document deadlines, subscribable iCal calendar, recurring lessons, email notices to students, teacher hours vs assignments, student file. Includes earlier versions: instalment payments, internships per student, teaching register and certificates, quizzes, online lessons. The database stays the existing external PostgreSQL; migrations run automatically. For remote HTTPS access set COOKIE_SECURE=1 and, behind a reverse proxy, TRUSTED_PROXY_IPS."
 
 volumes:
   exemplalabedu_ai_data:
