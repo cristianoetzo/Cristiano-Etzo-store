@@ -1,0 +1,142 @@
+name: contagest
+
+services:
+  app:
+    image: ghcr.io/cristianoetzo/contagest:0.1.0
+    container_name: contagest
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${WEBUI_PORT:-18084}:3000"
+    environment:
+      DATABASE_URL: "postgres://contagest:${DB_PASSWORD:-contagest}@db:5432/contagest"
+      # Mettere true solo se ContaGest è servito in HTTPS (reverse proxy o Tailscale Serve).
+      COOKIE_SECURE: "${COOKIE_SECURE:-false}"
+      TZ: Europe/Rome
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  db:
+    image: postgres:17-alpine
+    container_name: contagest-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: contagest
+      POSTGRES_USER: contagest
+      POSTGRES_PASSWORD: "${DB_PASSWORD:-contagest}"
+      TZ: Europe/Rome
+    volumes:
+      - contagest_dati:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U contagest -d contagest"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Backup notturno: un file .sql.gz al giorno in /DATA/AppData/contagest/backups,
+  # tenuti GIORNI_DA_TENERE giorni (come scripts/backup.sh nel repository ContaGest).
+  backup:
+    image: postgres:17-alpine
+    container_name: contagest-backup
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGUSER: contagest
+      PGPASSWORD: "${DB_PASSWORD:-contagest}"
+      PGDATABASE: contagest
+      ORA_BACKUP: "${ORA_BACKUP:-02:00}"
+      GIORNI_DA_TENERE: "${GIORNI_DA_TENERE:-30}"
+      TZ: Europe/Rome
+    volumes:
+      - /DATA/AppData/contagest/backups:/backups
+    entrypoint:
+      - sh
+      - -c
+      - |
+        set -eu
+        mkdir -p /backups
+        echo "Backup pianificato ogni giorno alle $$ORA_BACKUP"
+        while true; do
+          adesso=$$(date +%s)
+          prossimo=$$(date -d "$$(date +%Y-%m-%d) $$ORA_BACKUP" +%s 2>/dev/null || date -D '%Y-%m-%d %H:%M' -d "$$(date +%Y-%m-%d) $$ORA_BACKUP" +%s)
+          [ "$$prossimo" -le "$$adesso" ] && prossimo=$$((prossimo + 86400))
+          sleep $$((prossimo - adesso))
+          file="/backups/contagest-$$(date +%Y-%m-%d_%H%M).sql.gz"
+          if pg_dump --no-owner --clean --if-exists | gzip > "$$file.tmp"; then
+            mv "$$file.tmp" "$$file"; echo "Backup creato: $$file"
+          else
+            rm -f "$$file.tmp"; echo "Backup NON riuscito" >&2
+          fi
+          find /backups -name 'contagest-*.sql.gz' -mtime +"$$GIORNI_DA_TENERE" -delete
+        done
+
+x-casaos:
+  id: it.cristianoetzo.contagest
+  main: app
+  index: /
+  port_map: "${WEBUI_PORT:-18084}"
+  scheme: http
+  title:
+    it_IT: ContaGest
+    en_US: ContaGest
+  icon: icon.svg
+  category: Education
+  architectures:
+    - amd64
+    - arm64
+  version: "0.1.0"
+  update_at: "2026-12-21"
+  author: Cristiano Etzo
+  developer: ContaGest
+  tagline:
+    it_IT: Gestionale di contabilità didattico per i corsi di formazione
+    en_US: Teaching accounting software for training courses
+  description:
+    it_IT: >-
+      Contabilità ordinaria italiana per la classe: ogni alunno tiene la
+      contabilità della propria azienda, il docente prepara le esercitazioni,
+      le risolve nella sua azienda soluzione e ContaGest confronta il lavoro di
+      ogni alunno operazione per operazione, con voto proposto, storico e
+      ripristino. Prima nota in partita doppia, mastrini, bilancio di verifica,
+      fatture con IVA, scadenzario, liquidazioni, cespiti, assestamento,
+      chiusura e riapertura, fattura elettronica simulata. Database PostgreSQL
+      incluso e backup notturno in /DATA/AppData/contagest/backups. Al primo
+      accesso chiede di creare l'amministratore. L'accesso HTTP è pensato per
+      la rete locale: per l'accesso da internet usare HTTPS e
+      COOKIE_SECURE=true.
+    en_US: >-
+      Italian double-entry accounting for the classroom: each student keeps the
+      books of their own company, the teacher prepares exercises, solves them in
+      a solution company and ContaGest compares each student's work entry by
+      entry, with a proposed grade, history and restore points. Includes
+      PostgreSQL and a nightly backup to /DATA/AppData/contagest/backups. On
+      first access it asks to create the administrator. HTTP access is meant
+      for the local network: for internet access use HTTPS and
+      COOKIE_SECURE=true.
+  tips:
+    before_install:
+      it_IT: >-
+        Prima di installare puoi cambiare DB_PASSWORD (password del database,
+        predefinita "contagest"): va scelta ora, dopo il primo avvio non si
+        cambia da qui. Dopo l'installazione apri l'app e crea l'account
+        dell'amministratore.
+      en_US: >-
+        Before installing you can change DB_PASSWORD (database password,
+        default "contagest"): choose it now, it cannot be changed here after the
+        first start. After installing, open the app and create the
+        administrator account.
+  release_notes:
+    it_IT: "Prima versione nello store: contabilità di base, fatture e IVA, fine esercizio, fattura elettronica simulata e classe di esempio creabile con un clic."
+    en_US: "First store release: basic bookkeeping, invoices and VAT, year-end closing, simulated e-invoicing and a one-click demo class."
+
+volumes:
+  contagest_dati:
