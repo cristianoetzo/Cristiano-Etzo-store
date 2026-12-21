@@ -2,7 +2,7 @@ name: contagest
 
 services:
   app:
-    image: ghcr.io/cristianoetzo/contagest:0.1.0
+    image: ghcr.io/cristianoetzo/contagest:0.2.0
     container_name: contagest
     restart: unless-stopped
     depends_on:
@@ -93,7 +93,7 @@ x-casaos:
   architectures:
     - amd64
     - arm64
-  version: "0.1.0"
+  version: "0.2.0"
   update_at: "2026-12-21"
   author: Cristiano Etzo
   developer: ContaGest
@@ -135,8 +135,8 @@ x-casaos:
         first start. After installing, open the app and create the
         administrator account.
   release_notes:
-    it_IT: "Prima versione nello store: contabilità di base, fatture e IVA, fine esercizio, fattura elettronica simulata e classe di esempio creabile con un clic."
-    en_US: "First store release: basic bookkeeping, invoices and VAT, year-end closing, simulated e-invoicing and a one-click demo class."
+    it_IT: "Nuova interfaccia da gestionale: menu laterale con i moduli raggruppati, azienda ed esercizio sempre in vista, griglie dense e barra di stato."
+    en_US: "New accounting-software interface: grouped module sidebar, company and fiscal year always visible, dense grids and a status bar."
 
 volumes:
   contagest_dati:
