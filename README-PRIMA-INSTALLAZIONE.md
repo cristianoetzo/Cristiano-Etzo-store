@@ -8,7 +8,7 @@ Catalogo pubblico di applicazioni per ZimaOS, generato nel formato App Store V2 
 - **ExemplaLabEdu AI** — gestionale per agenzie formative che usa un server PostgreSQL già presente su ZimaOS (container `postgresql`, rete `postgresql_default`) e una configurazione iniziale guidata.
 - **Riepiloghi SIMI** — riepiloghi di ore, trasferte e costi del personale.
 - **Simi Is Back OMV** — applicazione per l'ambiente OpenMediaVault.
-- **ContaGest** — gestionale di contabilità didattico per i corsi di formazione.
+- **Conto** (prima ContaGest) — gestionale di contabilità didattico per i corsi di formazione.
 
 ## Pubblicazione del catalogo
 

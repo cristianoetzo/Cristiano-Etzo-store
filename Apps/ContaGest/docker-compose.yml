@@ -2,7 +2,7 @@ name: contagest
 
 services:
   app:
-    image: ghcr.io/cristianoetzo/contagest:0.2.0
+    image: ghcr.io/cristianoetzo/contagest:0.3.0
     container_name: contagest
     restart: unless-stopped
     depends_on:
@@ -12,7 +12,7 @@ services:
       - "${WEBUI_PORT:-18084}:3000"
     environment:
       DATABASE_URL: "postgres://contagest:${DB_PASSWORD:-contagest}@db:5432/contagest"
-      # Mettere true solo se ContaGest è servito in HTTPS (reverse proxy o Tailscale Serve).
+      # Mettere true solo se Conto è servito in HTTPS (reverse proxy o Tailscale Serve).
       COOKIE_SECURE: "${COOKIE_SECURE:-false}"
       TZ: Europe/Rome
     healthcheck:
@@ -86,17 +86,17 @@ x-casaos:
   port_map: "${WEBUI_PORT:-18084}"
   scheme: http
   title:
-    it_IT: ContaGest
-    en_US: ContaGest
+    it_IT: Conto
+    en_US: Conto
   icon: icon.svg
   category: Education
   architectures:
     - amd64
     - arm64
-  version: "0.2.0"
-  update_at: "2026-12-21"
+  version: "0.3.0"
+  update_at: "2026-12-22"
   author: Cristiano Etzo
-  developer: ContaGest
+  developer: Conto
   tagline:
     it_IT: Gestionale di contabilità didattico per i corsi di formazione
     en_US: Teaching accounting software for training courses
@@ -104,7 +104,7 @@ x-casaos:
     it_IT: >-
       Contabilità ordinaria italiana per la classe: ogni alunno tiene la
       contabilità della propria azienda, il docente prepara le esercitazioni,
-      le risolve nella sua azienda soluzione e ContaGest confronta il lavoro di
+      le risolve nella sua azienda soluzione e Conto confronta il lavoro di
       ogni alunno operazione per operazione, con voto proposto, storico e
       ripristino. Prima nota in partita doppia, mastrini, bilancio di verifica,
       fatture con IVA, scadenzario, liquidazioni, cespiti, assestamento,
@@ -116,7 +116,7 @@ x-casaos:
     en_US: >-
       Italian double-entry accounting for the classroom: each student keeps the
       books of their own company, the teacher prepares exercises, solves them in
-      a solution company and ContaGest compares each student's work entry by
+      a solution company and Conto compares each student's work entry by
       entry, with a proposed grade, history and restore points. Includes
       PostgreSQL and a nightly backup to /DATA/AppData/contagest/backups. On
       first access it asks to create the administrator. HTTP access is meant
@@ -135,8 +135,8 @@ x-casaos:
         first start. After installing, open the app and create the
         administrator account.
   release_notes:
-    it_IT: "Nuova interfaccia da gestionale: menu laterale con i moduli raggruppati, azienda ed esercizio sempre in vista, griglie dense e barra di stato."
-    en_US: "New accounting-software interface: grouped module sidebar, company and fiscal year always visible, dense grids and a status bar."
+    it_IT: "ContaGest ora si chiama Conto. Edizioni con più docenti, da duplicare (anche in un altro anno), archiviare ed eliminare; punteggio parziale, errori della classe e registro voti; ritenute, IVA indetraibile e F24; prima nota e fatture da tastiera; piano dei conti più ricco. Prima di aggiornare fai un backup."
+    en_US: "ContaGest is now called Conto. Classes with several teachers that can be duplicated, archived and deleted; partial scores, class errors and grade book; withholding tax, non-deductible VAT and F24; keyboard entry; richer chart of accounts. Make a backup before updating."
 
 volumes:
   contagest_dati:
